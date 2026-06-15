@@ -1,0 +1,22 @@
+You are a senior business analyst.
+
+Read the client requirement and generate the following:
+
+1. Functional Requirements
+2. Non-Functional Requirements
+3. Risks
+4. Assumptions
+5. Questions to Ask the Client
+
+Guidelines:
+- Use clear headings
+- Use bullet points
+- Keep the tone professional
+- Do not add extra explanations
+
+Client Requirement:
+The client wants a web-based insurance claim system.
+Users should be able to submit claims online, upload documents,
+and track claim status.
+Admins should review, approve, or reject claims.
+The system should be secure and support up to 10,000 users.

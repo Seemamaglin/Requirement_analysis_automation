@@ -1,0 +1,91 @@
+Business Analysis Document
+Web-Based Insurance Claim System
+Prepared: 15 June 2026
+1. Functional Requirements
+
+User Management
+    • Users shall be able to self-register and create accounts on the web portal.
+    • Users shall be able to log in using secure credentials (username/password or SSO).
+    • Role-based access control (RBAC) shall be implemented to differentiate between claimants and administrators.
+Claim Submission
+    • Registered users shall be able to submit new insurance claims through an online form.
+    • The system shall support upload of supporting documents (e.g., PDFs, images, scanned files).
+    • Users shall receive a unique claim reference number upon successful submission.
+    • The system shall validate mandatory fields before allowing claim submission.
+Claim Tracking
+    • Users shall be able to view the real-time status of their submitted claims (e.g., Submitted, Under Review, Approved, Rejected).
+    • Users shall receive automated email/SMS notifications on claim status changes.
+    • Claim history and audit trail shall be accessible to the claimant.
+Admin Panel
+    • Administrators shall be able to view all submitted claims in a centralised dashboard.
+    • Administrators shall be able to review claim details and attached documents.
+    • Administrators shall have the ability to approve or reject claims with mandatory comments.
+    • Administrators shall be able to filter and search claims by status, date range, and claim type.
+    • System shall log all admin actions with timestamps for audit purposes.
+
+2. Non-Functional Requirements
+
+Security
+    • All data in transit shall be encrypted using TLS 1.2 or higher.
+    • All sensitive data at rest shall be encrypted using AES-256.
+    • The system shall enforce multi-factor authentication (MFA) for admin users.
+    • The application shall comply with OWASP Top 10 security standards.
+    • Uploaded documents shall be scanned for malware before storage.
+Performance & Scalability
+    • The system shall support a minimum of 10,000 concurrent users without performance degradation.
+    • Page load times shall not exceed 3 seconds under normal load conditions.
+    • The system shall achieve 99.9% uptime (SLA) per calendar month.
+Usability
+    • The web application shall be fully responsive and accessible on desktop, tablet, and mobile browsers.
+    • The UI shall conform to WCAG 2.1 Level AA accessibility standards.
+Maintainability & Compliance
+    • The system shall maintain an audit log of all transactions for a minimum of 7 years.
+    • The system shall comply with applicable data protection regulations (e.g., GDPR, PDPA).
+    • The codebase shall follow documented coding standards to facilitate future maintenance.
+
+3. Risks
+
+    • Data Breach: Exposure of sensitive claimant personal and financial data due to inadequate security controls.
+    • System Downtime: Unplanned outages may prevent users from submitting or tracking claims, leading to business and reputational impact.
+    • Scalability Failure: Insufficient infrastructure may cause performance degradation when user load approaches or exceeds 10,000 concurrent users.
+    • Regulatory Non-Compliance: Failure to adhere to data privacy regulations may result in legal penalties.
+    • Document Management Risk: Large or malformed file uploads could overload storage or introduce vulnerabilities if not properly validated.
+    • Scope Creep: Undefined edge cases in claim types or workflows may lead to increased development time and cost.
+    • User Adoption: Poor UX design may result in low adoption rates among claimants, particularly non-technical users.
+    • Integration Risk: If the system needs to integrate with existing legacy insurance platforms, data inconsistencies may arise.
+
+4. Assumptions
+
+    • The client will provide all required business rules, claim workflows, and approval logic before development begins.
+    • The system will be hosted on a cloud infrastructure (e.g., AWS, Azure, or GCP) capable of auto-scaling.
+    • Users are assumed to have access to a modern web browser and a stable internet connection.
+    • The client will be responsible for obtaining all necessary regulatory and compliance approvals prior to go-live.
+    • Third-party email/SMS notification services (e.g., SendGrid, Twilio) will be used for communications.
+    • A maximum file size limit per upload will be agreed upon during detailed design.
+    • The client has an existing user base or identity management system that may be integrated, if required.
+    • Support for a single language (English) is assumed unless otherwise specified.
+
+5. Questions to Ask the Client
+
+Business & Workflow
+    • What types of insurance claims will the system support (e.g., health, auto, property, life)?
+    • What is the end-to-end claim approval workflow? Are there multiple approval levels or a single-tier review?
+    • Should rejected claims be resubmittable by users, and if so, how many times?
+    • Are there any Service Level Agreements (SLAs) for claim processing turnaround times?
+Users & Access
+    • Will external third parties (e.g., agents, brokers, assessors) require access to the system?
+    • How should user accounts be provisioned — self-registration, admin-created, or via SSO/Active Directory?
+    • How many administrator users are expected, and do they have different permission levels?
+Technical & Integration
+    • Are there existing core insurance or ERP systems that this platform must integrate with?
+    • What is the expected average and peak volume of claims to be submitted per day/month?
+    • What file formats and maximum file sizes should be supported for document uploads?
+    • Is there a preference for technology stack, cloud provider, or deployment model?
+Compliance & Data
+    • Which data protection regulations must the system comply with (e.g., GDPR, PDPA, local insurance regulations)?
+    • What is the data retention policy for closed or rejected claims?
+    • Are there specific audit or reporting requirements for regulators or internal stakeholders?
+Project
+    • What is the expected go-live date and are there any phased delivery milestones?
+    • Will the client provide a UAT (User Acceptance Testing) team and environment?
+    • Is training and onboarding support for end users and admins within scope?
